@@ -22,16 +22,8 @@ namespace FootballWebAPI.Controllers
     [ApiController]
     public class ArenasController : ControllerBase
     {
-        //private readonly DataContext _context;
-        /*public ArenasController(DataContext context)
-        {
-            _context = context;
-        }*/
-
         private readonly ArenaService _arenaService;
 
-
-        
         //POST data type.
         public class FavoriteArena 
         { 
@@ -41,8 +33,6 @@ namespace FootballWebAPI.Controllers
             public string? ArenaName { get; set; }
         
         }
-
-
 
         //Access from the service
         public ArenasController(ArenaService arenaService)
@@ -75,12 +65,8 @@ namespace FootballWebAPI.Controllers
 
 
         [HttpPost]
-        //public async Task<Object> SignUp([FromBody]Arena arena)
-        //Get form data.
-        //Only works on parameters
-        //public ActionResult Create(string? data)
-        //public IActionResult Create([FromBody]string myJSONData)
-            public  IActionResult CreateArena([FromBody] JsonElement myJSONData)
+      //Get form data.
+       public  IActionResult CreateArena([FromBody] JsonElement myJSONData)
             {
                             //My JSON object.
                             Console.WriteLine(myJSONData);
@@ -118,49 +104,3 @@ namespace FootballWebAPI.Controllers
 
 }
 }
-
-//HttpContent class is an abstract class, not useful for what I'm trying to accomplish.
-//public ActionResult Task SignUp()
-/*public IActionResult Create(Arena arena)
-{
-//While DOTNET will check this, lets just double check the values.
-if (arena.ArenaName != null || arena.ArenaName != "")
-{
-//Create our new arena.
-var result = _arenaService.Create(arena);
-
-return Ok(new { myArena = arena, message = "Arena created" });
-}
-else {
-return BadRequest(new { message="Error Submitting"});
-}
-
-
-//Check if Null
-//If not null go ahead and try to save.
-*//*if (arena!=null) {
-    //Create new Arena
-    //var newArena = await _arenaService.Create(arena);
-}*//*
-
-//return Ok(arena);
-
-//var item = await request.ReadAsStringAsync();
-
-//var apiKey = input.ApiKey;
-//or in this case arena.userID, or arena.arenaName or arena.initialArenaID.
-
-
-//Lets specifically read our options based on our model.
-//Console.WriteLine(arena.InitialArenaID);
-//Console.WriteLine(arena.id);
-//Console.WriteLine("The Arena Name is:");
-//Console.WriteLine(arena.ArenaName);
-
-//Console.WriteLine(arena);
-
-//  return Ok(arena);
-}
-
-}*/
-//}
