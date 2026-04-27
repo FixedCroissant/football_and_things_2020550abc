@@ -53,7 +53,7 @@ startup.Configure(app);
 
 //Configure HTTP request pipeline
 {
-    // global cors policy1
+    // global cors policy
     app.UseCors(x => x
         .AllowAnyOrigin()
         .AllowAnyMethod()

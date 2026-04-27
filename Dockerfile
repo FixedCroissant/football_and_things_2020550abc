@@ -34,8 +34,19 @@ ENV DATABASE_PASSWORD need_to_change_this
 ENV ASPNETCORE_ENVIRONMENT Development
 
 #TAG INFORMATION
-ARG GIT_COMMIT=unspecified
-LABEL git_commit=$GIT_COMMIT
+#ARG GIT_COMMIT=unspecified
+#LABEL git_commit=$GIT_COMMIT
+
+#ARG VERSION
+
+
+
+##EXAMPLE
+#docker build -t flask-local-build --build-arg GIT_COMMIT=$(git log -1 --format=%h) .
+#EXAMPLE TO TAG WITH SHA
+#$ docker build -t footballwebapi:$(git log -1 --format=%h) . 
+#OTHER OPTIONS WOULD BE TO TAG BASED ON DATE
+##END EXAMPLE
 
 
 
